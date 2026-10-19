@@ -59,28 +59,34 @@ const BuildingEnquiry: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage('');
     try {
       await axios.post(`${API_URL}/building-enquiries`, formData);
       setSubmitSuccess(true);
+      setErrorMessage('');
       setTimeout(() => {
         setSubmitSuccess(false);
         setFormData({
           name: '', phone: '', email: '', address: '', plotNumber: '', ward: '', requirement: '', message: '',
         });
       }, 3000);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error submitting enquiry:', error);
-      alert('Error submitting enquiry. Please try again.');
+      const msg = error.response?.data?.message || 'Error submitting enquiry. Please try again.';
+      setErrorMessage(msg);
+      alert(msg);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    if (errorMessage) setErrorMessage('');
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -301,6 +307,17 @@ const BuildingEnquiry: React.FC = () => {
                       className={cn(inputClass, 'resize-none')}
                     />
                   </div>
+
+                  {errorMessage && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-3.5 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm font-semibold flex items-center gap-2.5"
+                    >
+                      <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping flex-shrink-0" />
+                      <span>{errorMessage}</span>
+                    </motion.div>
+                  )}
 
                   <button
                     type="submit"

@@ -31,6 +31,7 @@ const HomeLoan: React.FC = () => {
   const [totalPayment, setTotalPayment] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [banks, setBanks] = useState<any[]>([]);
   const [loadingBanks, setLoadingBanks] = useState(true);
   const [settings, setSettings] = useState<any>(null);
@@ -92,6 +93,7 @@ const HomeLoan: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage('');
     try {
       await axios.post(`${API_URL}/loan-enquiries`, {
         ...formData,
@@ -102,12 +104,15 @@ const HomeLoan: React.FC = () => {
         bankId: selectedBank
       });
       setSubmitSuccess(true);
+      setErrorMessage('');
       setTimeout(() => {
         setSubmitSuccess(false);
       }, 3000);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error submitting enquiry:', error);
-      alert('Error submitting enquiry. Please try again.');
+      const msg = error.response?.data?.message || 'Error submitting enquiry. Please try again.';
+      setErrorMessage(msg);
+      alert(msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -555,9 +560,10 @@ const HomeLoan: React.FC = () => {
                       required
                       placeholder="Enter your mobile number"
                       value={formData.mobile}
-                      onChange={(e) =>
-                        setFormData({ ...formData, mobile: e.target.value })
-                      }
+                      onChange={(e) => {
+                        if (errorMessage) setErrorMessage('');
+                        setFormData({ ...formData, mobile: e.target.value });
+                      }}
                       className="w-full px-4 py-3.5 bg-white border-2 border-slate-100 rounded-xl focus:outline-none focus:border-blue-500 transition-all text-slate-800 font-semibold"
                     />
                   </div>
@@ -643,6 +649,16 @@ const HomeLoan: React.FC = () => {
                     I agree to be contacted by our team
                   </label>
                 </div>
+                {errorMessage && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="p-4 bg-red-50 border-2 border-red-200 rounded-xl text-red-700 text-sm font-bold flex items-center gap-3"
+                  >
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping flex-shrink-0" />
+                    <span>{errorMessage}</span>
+                  </motion.div>
+                )}
                 <button
                   type="submit"
                   disabled={isSubmitting}
