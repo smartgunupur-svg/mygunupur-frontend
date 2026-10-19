@@ -132,25 +132,19 @@ const BloodDonors: React.FC = () => {
         <meta property="og:description" content="Find blood donors in Gunupur. Search by blood group and area. Register as a donor to save lives!" />
         <meta property="og:url" content="https://mygunupur.in/blood-donors" />
       </Helmet>
-      {/* Header */}
-      <motion.header
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        className="sticky top-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-white/30 shadow-sm"
-      >
-        <div className="max-w-6xl mx-auto px-4 h-full flex items-center gap-4 py-4">
-          <button
-            onClick={() => navigate('/')}
-            className="p-2.5 hover:bg-slate-100 rounded-2xl transition-all"
-          >
-            <ArrowLeft className="w-6 h-6 text-slate-600" />
-          </button>
-          <div>
-            <h1 className="text-xl font-black bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">Blood Donors</h1>
-            <p className="text-xs font-semibold text-slate-500">Donate blood, save lives</p>
-          </div>
+      {/* In-flow Page Header */}
+      <div className="flex items-center gap-3 py-4 border-b border-slate-200/80 mb-6">
+        <button
+          onClick={() => navigate('/')}
+          className="p-2 hover:bg-slate-100 rounded-xl transition-all"
+        >
+          <ArrowLeft className="w-5 h-5 text-slate-600" />
+        </button>
+        <div>
+          <h1 className="text-xl font-extrabold text-slate-900">Blood Donors Directory</h1>
+          <p className="text-xs text-slate-500 font-medium">Verified emergency blood donors network in Gunupur</p>
         </div>
-      </motion.header>
+      </div>
 
       <div className="max-w-6xl mx-auto px-4 space-y-6 pt-6">
         {/* Info Banner */}

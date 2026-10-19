@@ -149,44 +149,45 @@ const BottomNavLayout: React.FC = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-7">
             <button
               onClick={() => navigate('/')}
-              className={`text-sm font-semibold transition-colors ${isHome ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
+              className={`text-xs font-bold transition-colors ${isHome ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
             >
               Home
             </button>
             <button
               onClick={() => navigate('/services')}
-              className={`text-sm font-semibold transition-colors ${currentPath === '/services' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
+              className={`text-xs font-bold transition-colors ${currentPath === '/services' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
             >
               Services
             </button>
-            {settings?.features?.touristPlaces && (
-              <button
-                onClick={() => navigate('/explore')}
-                className={`text-sm font-semibold transition-colors ${currentPath === '/explore' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
-              >
-                Explore
-              </button>
-            )}
+            <button
+              onClick={() => navigate('/rentals')}
+              className={`text-xs font-bold transition-colors flex items-center gap-1 ${currentPath.startsWith('/rentals') ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
+            >
+              <span>Rentals</span>
+              <span className="px-1.5 py-0.2 bg-blue-50 text-blue-700 rounded text-[9px] font-extrabold">New</span>
+            </button>
             {settings?.features?.businesses && (
               <button
                 onClick={() => navigate('/directory')}
-                className={`text-sm font-semibold transition-colors ${currentPath === '/directory' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
+                className={`text-xs font-bold transition-colors ${currentPath === '/directory' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
               >
                 Directory
               </button>
             )}
-            <button
-              onClick={() => navigate('/rentals')}
-              className={`text-sm font-semibold transition-colors ${currentPath === '/rentals' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
-            >
-              Rentals
-            </button>
+            {settings?.features?.touristPlaces && (
+              <button
+                onClick={() => navigate('/explore')}
+                className={`text-xs font-bold transition-colors ${currentPath === '/explore' ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'}`}
+              >
+                Explore
+              </button>
+            )}
             <button
               onClick={() => navigate('/contact')}
-              className="px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg transition-all"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
             >
               Contact
             </button>
@@ -446,10 +447,10 @@ const BottomNavLayout: React.FC = () => {
 
       {/* Sticky Bottom Nav Bar - Only on Mobile */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] md:hidden">
-        <div className="max-w-md mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
           <button
             onClick={() => navigate('/')}
-            className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${isHome ? 'text-blue-600 font-semibold' : 'text-slate-400 hover:text-slate-600'}`}
+            className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${isHome ? 'text-blue-600 font-bold' : 'text-slate-400 hover:text-slate-600'}`}
           >
             <Home className="w-5 h-5" />
             <span className="text-[10px]">Home</span>
@@ -457,26 +458,25 @@ const BottomNavLayout: React.FC = () => {
 
           <button
             onClick={() => navigate('/services')}
-            className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${currentPath === '/services' ? 'text-blue-600 font-semibold' : 'text-slate-400 hover:text-slate-600'}`}
+            className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${currentPath === '/services' ? 'text-blue-600 font-bold' : 'text-slate-400 hover:text-slate-600'}`}
           >
             <LayoutGrid className="w-5 h-5" />
             <span className="text-[10px]">Services</span>
           </button>
 
-          {settings?.features?.touristPlaces && (
-            <button
-              onClick={() => navigate('/explore')}
-              className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${currentPath === '/explore' ? 'text-blue-600 font-semibold' : 'text-slate-400 hover:text-slate-600'}`}
-            >
-              <Compass className="w-5 h-5" />
-              <span className="text-[10px]">Explore</span>
-            </button>
-          )}
+          <button
+            onClick={() => navigate('/rentals')}
+            className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 relative ${currentPath.startsWith('/rentals') ? 'text-blue-600 font-bold' : 'text-slate-400 hover:text-slate-600'}`}
+          >
+            <Key className="w-5 h-5" />
+            <span className="text-[10px]">Rentals</span>
+            <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-blue-600" />
+          </button>
 
           {settings?.features?.businesses && (
             <button
               onClick={() => navigate('/directory')}
-              className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${currentPath === '/directory' ? 'text-blue-600 font-semibold' : 'text-slate-400 hover:text-slate-600'}`}
+              className={`flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-colors duration-200 ${currentPath === '/directory' ? 'text-blue-600 font-bold' : 'text-slate-400 hover:text-slate-600'}`}
             >
               <BookOpen className="w-5 h-5" />
               <span className="text-[10px]">Directory</span>

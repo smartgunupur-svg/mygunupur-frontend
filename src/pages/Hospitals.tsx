@@ -44,43 +44,33 @@ const Hospitals: React.FC = () => {
         <meta property="og:description" content="Find all hospitals and medical facilities in Gunupur. Get contact details and call directly for appointments!" />
         <meta property="og:url" content="https://mygunupur.in/hospitals" />
       </Helmet>
-      {/* Header */}
-      <motion.header
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        className="sticky top-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-white/30 shadow-sm"
-      >
-        <div className="max-w-6xl mx-auto px-4 h-full flex items-center gap-4 py-4">
-          <button
-            onClick={() => navigate('/')}
-            className="p-2.5 hover:bg-slate-100 rounded-2xl transition-all"
-          >
-            <ArrowLeft className="w-6 h-6 text-slate-600" />
-          </button>
-          <div>
-            <h1 className="text-xl font-black bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">Hospitals</h1>
-            <p className="text-xs font-semibold text-slate-500">Medical facilities in Gunupur</p>
-          </div>
-        </div>
-      </motion.header>
-
-      <div className="max-w-6xl mx-auto px-4 space-y-6 pt-6">
-        {/* Hero Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-pink-600 to-rose-600 rounded-3xl p-8 text-white shadow-2xl"
+      {/* In-flow Page Header */}
+      <div className="flex items-center gap-3 py-4 border-b border-slate-200/80 mb-6">
+        <button
+          onClick={() => navigate('/')}
+          className="p-2 hover:bg-slate-100 rounded-xl transition-all"
         >
-          <div className="flex items-start gap-4">
-            <div className="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
-              <HeartPulse className="w-8 h-8" />
+          <ArrowLeft className="w-5 h-5 text-slate-600" />
+        </button>
+        <div>
+          <h1 className="text-xl font-extrabold text-slate-900">Hospitals & Healthcare</h1>
+          <p className="text-xs text-slate-500 font-medium">Medical facilities, clinics & emergency care in Gunupur</p>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        {/* Hero Banner */}
+        <div className="bg-gradient-to-r from-slate-900 to-rose-950 rounded-3xl p-6 sm:p-8 text-white shadow-sm border border-slate-800">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-rose-600/30 border border-rose-500/40 rounded-2xl flex items-center justify-center flex-shrink-0">
+              <HeartPulse className="w-6 h-6 text-rose-400" />
             </div>
             <div>
-              <h2 className="text-3xl font-black mb-3">Healthcare Facilities</h2>
-              <p className="text-pink-100 text-lg">Find all hospitals and clinics in Gunupur</p>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">Gunupur Healthcare Facilities</h2>
+              <p className="text-slate-300 text-xs sm:text-sm mt-0.5">Find government sub-divisional hospitals, clinics, and doctors near you</p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Hospitals List */}
         <motion.div

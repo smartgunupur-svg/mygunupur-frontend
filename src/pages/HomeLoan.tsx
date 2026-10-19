@@ -122,35 +122,29 @@ const HomeLoan: React.FC = () => {
   const agentWhatsapp = settings?.loanAgent?.whatsapp || '9337094375';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-emerald-50 pb-28">
-      <motion.header
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        className="sticky top-0 z-50 bg-white/85 backdrop-blur-2xl border-b border-white/30 shadow-sm"
-        style={{ height: '72px' }}
-      >
-        <div className="max-w-6xl mx-auto px-4 h-full flex items-center gap-4">
-          <button
-            onClick={() => navigate('/')}
-            className="p-2.5 hover:bg-slate-100 rounded-2xl transition-all"
-          >
-            <ArrowLeft className="w-6 h-6 text-slate-600" />
-          </button>
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-emerald-600 rounded-2xl flex items-center justify-center shadow-xl shadow-blue-500/20">
-              <HomeIcon className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-xl font-black bg-gradient-to-r from-blue-700 to-emerald-700 bg-clip-text text-transparent leading-tight">
-                Home Loan
-              </h1>
-              <p className="text-xs font-semibold text-slate-500">
-                Your Dream Home Awaits
-              </p>
-            </div>
+    <div className="min-h-screen bg-slate-50 pb-28">
+      {/* In-flow Page Header */}
+      <div className="max-w-6xl mx-auto px-4 py-4 border-b border-slate-200/80 mb-6 flex items-center gap-3">
+        <button
+          onClick={() => navigate('/')}
+          className="p-2 hover:bg-slate-100 rounded-xl transition-all"
+        >
+          <ArrowLeft className="w-5 h-5 text-slate-600" />
+        </button>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-sm">
+            <HomeIcon className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <h1 className="text-xl font-extrabold text-slate-900 leading-tight">
+              Home Loan & EMI Assistance
+            </h1>
+            <p className="text-xs font-semibold text-slate-500">
+              Calculate EMI, compare interest rates & apply directly
+            </p>
           </div>
         </div>
-      </motion.header>
+      </div>
 
       <div className="max-w-6xl mx-auto px-4 space-y-7 pt-6">
         {/* Hero Banner */}

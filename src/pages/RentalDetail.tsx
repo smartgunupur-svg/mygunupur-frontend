@@ -11,10 +11,32 @@ import {
   ExternalLink,
   ShieldCheck,
   Check,
+  Bed,
+  Bath,
+  Users,
+  Calendar,
+  Clock,
+  Sparkles,
+  Wifi,
+  Droplets,
+  Tv,
+  Car,
+  AlertCircle,
+  Eye,
+  CheckCircle2
 } from 'lucide-react';
 import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+const amenityIconMap: Record<string, any> = {
+  'Wi-Fi': Wifi,
+  '24x7 Water Supply': Droplets,
+  'Attached Bathroom': Bath,
+  'Parking': Car,
+  'Power Backup': Sparkles,
+  'TV': Tv,
+};
 
 const RentalDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -83,55 +105,58 @@ const RentalDetail: React.FC = () => {
       ? property.images
       : [property.coverImage || 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80'];
 
-  // Clean WhatsApp number
-  const cleanWhatsapp = (property.contactWhatsapp || property.contactPhone || '').replace(
-    /[^0-9]/g,
-    ''
-  );
+  const cleanWhatsapp = (property.contactWhatsapp || property.contactPhone || '').replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
-    `Hello! I saw your listing "${property.title}" on MyGunupur. Is it currently available for rent?`
+    `Hello! I saw your rental listing "${property.title}" on MyGunupur. Is it currently available for rent?`
   )}`;
 
   return (
-    <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
+    <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Top Navigation Row */}
       <div className="flex items-center justify-between">
         <button
           onClick={() => navigate('/rentals')}
           className="flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Rentals
+          <ArrowLeft className="w-4 h-4" /> Back to All Rentals
         </button>
 
         <button
           onClick={handleShare}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-sm"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-sm transition-all"
         >
           <Share2 className="w-3.5 h-3.5" />
-          {copied ? 'Link Copied!' : 'Share'}
+          {copied ? 'Link Copied!' : 'Share Listing'}
         </button>
       </div>
 
       {/* Main Grid: Gallery & Info */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        {/* Left Column: Gallery & Description */}
+        {/* Left Column: Gallery, Specs & Description */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Main Gallery */}
-          <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm space-y-2 p-2">
+          {/* Main Photo Gallery */}
+          <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm p-2 space-y-2">
             <div className="relative aspect-[16/10] bg-slate-900 rounded-2xl overflow-hidden">
               <img
                 src={photos[selectedPhotoIndex]}
                 alt={property.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-all duration-300"
               />
               <div className="absolute top-3 left-3 flex items-center gap-2">
-                <span className="px-3 py-1 bg-black/70 backdrop-blur-md text-white text-xs font-black uppercase rounded-lg">
+                <span className="px-3 py-1 bg-slate-900/80 backdrop-blur-md text-white text-xs font-extrabold uppercase rounded-lg">
                   {property.propertyType}
                 </span>
-                <span className="px-2.5 py-1 bg-emerald-600 text-white text-xs font-extrabold rounded-lg">
+                <span className="px-2.5 py-1 bg-emerald-600 text-white text-xs font-extrabold rounded-lg shadow-sm">
                   {property.availability}
                 </span>
               </div>
+
+              {property.viewsCount > 0 && (
+                <div className="absolute top-3 right-3 bg-slate-900/70 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                  <Eye className="w-3.5 h-3.5 text-slate-300" />
+                  <span>{property.viewsCount} Views</span>
+                </div>
+              )}
             </div>
 
             {/* Thumbnail Strip */}
@@ -141,9 +166,9 @@ const RentalDetail: React.FC = () => {
                   <button
                     key={idx}
                     onClick={() => setSelectedPhotoIndex(idx)}
-                    className={`w-16 h-12 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${
+                    className={`w-20 h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${
                       selectedPhotoIndex === idx
-                        ? 'border-blue-600 scale-95'
+                        ? 'border-blue-600 scale-95 shadow-sm'
                         : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
@@ -156,8 +181,8 @@ const RentalDetail: React.FC = () => {
 
           {/* Title, Locality & Pricing Header */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-            <div className="space-y-1.5">
-              <h1 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+            <div className="space-y-1">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
                 {property.title}
               </h1>
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
@@ -166,37 +191,37 @@ const RentalDetail: React.FC = () => {
               </div>
             </div>
 
-            {/* Rent & Deposit Box */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            {/* Rent & Financial Breakdown Box */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">
                   Monthly Rent
                 </span>
                 <div className="flex items-baseline gap-1 mt-0.5">
-                  <span className="text-2xl font-black text-blue-900">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-blue-900">
                     ₹{property.monthlyRent.toLocaleString('en-IN')}
                   </span>
                   <span className="text-xs text-slate-500 font-bold">/ month</span>
                 </div>
                 {property.rentNegotiable && (
-                  <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md mt-1">
-                    Rent Negotiable
+                  <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md mt-1.5">
+                    ✓ Rent Negotiable
                   </span>
                 )}
               </div>
 
               <div className="flex items-center gap-6 border-t sm:border-t-0 sm:border-l border-blue-200/60 pt-3 sm:pt-0 sm:pl-6 text-xs">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Security Deposit</span>
-                  <p className="text-sm font-black text-slate-800">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Security Deposit</span>
+                  <p className="text-sm font-black text-slate-800 mt-0.5">
                     {property.securityDeposit > 0
                       ? `₹${property.securityDeposit.toLocaleString('en-IN')}`
                       : 'None'}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Advance Amount</span>
-                  <p className="text-sm font-black text-slate-800">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Advance Amount</span>
+                  <p className="text-sm font-black text-slate-800 mt-0.5">
                     {property.advanceAmount > 0
                       ? `₹${property.advanceAmount.toLocaleString('en-IN')}`
                       : 'None'}
@@ -207,35 +232,29 @@ const RentalDetail: React.FC = () => {
 
             {/* Key Specifications Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Furnishing</span>
-                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.furnishingStatus}</p>
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <span className="text-[10px] font-bold text-slate-400 uppercase block">Furnishing</span>
+                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.furnishingStatus || 'Unfurnished'}</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Preferred Tenant</span>
-                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.preferredTenant}</p>
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <span className="text-[10px] font-bold text-slate-400 uppercase block">Preferred Tenant</span>
+                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.preferredTenant || 'All'}</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Minimum Stay</span>
-                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.minimumStay}</p>
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <span className="text-[10px] font-bold text-slate-400 uppercase block">Room Setup</span>
+                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.bedrooms || 1} Bed • {property.bathrooms || 1} Bath</p>
               </div>
-              <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Available From</span>
-                <p className="text-xs font-bold text-slate-800 mt-0.5">
-                  {new Date(property.availableFrom).toLocaleDateString('en-IN', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  })}
-                </p>
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <span className="text-[10px] font-bold text-slate-400 uppercase block">Minimum Stay</span>
+                <p className="text-xs font-bold text-slate-800 mt-0.5">{property.minimumStay || '1 Month'}</p>
               </div>
             </div>
           </div>
 
           {/* Detailed Description */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-3">
-            <h3 className="text-sm font-black text-slate-900">About this Property</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+            <h3 className="text-sm font-extrabold text-slate-900">About this Property</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line font-normal">
               {property.description}
             </p>
           </div>
@@ -243,17 +262,20 @@ const RentalDetail: React.FC = () => {
           {/* Amenities & Facilities */}
           {property.amenities && property.amenities.length > 0 && (
             <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
-              <h3 className="text-sm font-black text-slate-900">Amenities & Facilities</h3>
+              <h3 className="text-sm font-extrabold text-slate-900">Amenities & Facilities</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {property.amenities.map((amenity: string) => (
-                  <div
-                    key={amenity}
-                    className="flex items-center gap-2 p-2.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-700"
-                  >
-                    <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span className="truncate">{amenity}</span>
-                  </div>
-                ))}
+                {property.amenities.map((amenity: string) => {
+                  const Icon = amenityIconMap[amenity] || CheckCircle2;
+                  return (
+                    <div
+                      key={amenity}
+                      className="flex items-center gap-2.5 p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-700"
+                    >
+                      <Icon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <span className="truncate">{amenity}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -263,9 +285,9 @@ const RentalDetail: React.FC = () => {
             <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <Compass className="w-4 h-4 text-emerald-600" />
-                <h3 className="text-sm font-black text-slate-900">Approximate Distance to Landmarks</h3>
+                <h3 className="text-sm font-extrabold text-slate-900">Estimated Distance to Key Landmarks</h3>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 font-normal">
                 Straight-line aerial distance calculated from verified Gunupur landmark coordinates:
               </p>
 
@@ -275,8 +297,8 @@ const RentalDetail: React.FC = () => {
                     key={idx}
                     className="flex items-center justify-between p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs"
                   >
-                    <span className="font-bold text-slate-800">{lm.name}</span>
-                    <span className="font-mono font-black text-blue-600">~{lm.distanceKm} km</span>
+                    <span className="font-semibold text-slate-800">{lm.name}</span>
+                    <span className="font-bold text-blue-600">~{lm.distanceKm} km</span>
                   </div>
                 ))}
               </div>
@@ -284,46 +306,51 @@ const RentalDetail: React.FC = () => {
           )}
         </div>
 
-        {/* Right Column: Sticky Contact & Address Card */}
-        <div className="space-y-5 lg:sticky lg:top-24">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-md space-y-5">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <ShieldCheck className="w-5 h-5 text-blue-600 flex-shrink-0" />
+        {/* Right Column: Sticky Verified Owner & Contact Card */}
+        <div className="space-y-4 lg:sticky lg:top-24">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-5">
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 font-extrabold">
+                {property.ownerName ? property.ownerName.charAt(0).toUpperCase() : 'O'}
+              </div>
               <div>
-                <h3 className="text-xs font-black text-slate-900">Verified Rental Listing</h3>
-                <p className="text-[10px] text-slate-500 font-medium">Approved by MyGunupur Administration</p>
+                <h3 className="text-xs font-extrabold text-slate-900">{property.ownerName || 'Verified Property Owner'}</h3>
+                <div className="flex items-center gap-1 text-[11px] text-emerald-600 font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Verified Listing</span>
+                </div>
               </div>
             </div>
 
             {/* Direct Contact Buttons */}
             <div className="space-y-2.5">
               <a
-                href={`tel:${property.contactPhone}`}
-                className="w-full flex items-center justify-center gap-2 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-xs shadow-md shadow-blue-500/20 transition-all active:scale-95"
-              >
-                <Phone className="w-4 h-4" /> Call Owner Directly
-              </a>
-
-              <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold text-xs shadow-md shadow-emerald-500/20 transition-all active:scale-95"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-sm transition-all"
               >
-                <MessageCircle className="w-4 h-4" /> WhatsApp Inquiry
+                <MessageCircle className="w-4 h-4" /> WhatsApp Chat with Owner
+              </a>
+
+              <a
+                href={`tel:${property.contactPhone}`}
+                className="w-full flex items-center justify-center gap-2 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs shadow-sm transition-all"
+              >
+                <Phone className="w-4 h-4" /> Call Owner Directly
               </a>
             </div>
 
             <div className="p-3 bg-slate-50 rounded-xl text-[11px] text-slate-500 leading-relaxed">
-              Contact <strong>{property.ownerName}</strong> directly for room visits, rent confirmation, and booking.
+              Contact <strong>{property.ownerName}</strong> directly for room visits, rent confirmation, and booking. Zero brokerage fee.
             </div>
 
             {/* Address */}
             <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                Full Address
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                Full Locality & Address
               </span>
-              <p className="font-medium text-slate-700 leading-relaxed">{property.address}</p>
+              <p className="font-semibold text-slate-700 leading-relaxed">{property.address}</p>
               {property.googleMap && (
                 <a
                   href={property.googleMap}
@@ -335,6 +362,17 @@ const RentalDetail: React.FC = () => {
                 </a>
               )}
             </div>
+          </div>
+
+          {/* Student / Tenant Safety Tip Card */}
+          <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
+              <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+              <span>Student & Tenant Advisory</span>
+            </div>
+            <p className="text-[11px] text-amber-800 leading-relaxed font-medium">
+              Always visit and inspect the room, water supply, and electricity meter in person before sending any security deposit or advance rent.
+            </p>
           </div>
         </div>
       </div>

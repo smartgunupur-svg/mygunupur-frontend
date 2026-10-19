@@ -15,46 +15,28 @@ const About: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-24">
-      {/* Header */}
-      <motion.header 
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="sticky top-0 z-50 glass bg-white/90 shadow-sm"
-      >
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-4">
-            <button 
-              onClick={() => navigate('/')}
-              className="p-3 hover:bg-slate-100 rounded-2xl transition-all"
-            >
-              <ArrowLeft className="w-6 h-6 text-slate-600" />
-            </button>
-            <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">About Gunupur</h1>
-              <p className="text-sm text-slate-500 font-medium">Know our town better</p>
-            </div>
-          </div>
-        </div>
-      </motion.header>
-
-      <div className="max-w-6xl mx-auto px-4 space-y-6 pt-6">
-        {/* Hero Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 rounded-3xl p-8 text-white shadow-2xl overflow-hidden relative"
+      {/* In-flow Page Header */}
+      <div className="max-w-6xl mx-auto px-4 py-4 border-b border-slate-200/80 mb-6 flex items-center gap-3">
+        <button 
+          onClick={() => navigate('/')}
+          className="p-2 hover:bg-slate-100 rounded-xl transition-all"
         >
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 left-0 w-40 h-40 bg-blue-500 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 right-0 w-40 h-40 bg-green-500 rounded-full blur-3xl"></div>
-          </div>
-          <div className="relative z-10">
-            <h2 className="text-4xl font-bold mb-4">Welcome to Gunupur</h2>
-            <p className="text-slate-300 text-lg max-w-2xl">
-              A beautiful town nestled in the Rayagada district of Odisha, known for its scenic beauty, rich culture, and warm-hearted people.
-            </p>
-          </div>
-        </motion.div>
+          <ArrowLeft className="w-5 h-5 text-slate-600" />
+        </button>
+        <div>
+          <h1 className="text-xl font-extrabold text-slate-900">About Gunupur & My Gunupur</h1>
+          <p className="text-xs text-slate-500 font-medium">History, municipal overview & portal initiative</p>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 space-y-6">
+        {/* Hero Banner */}
+        <div className="bg-gradient-to-r from-slate-900 to-blue-950 rounded-3xl p-6 sm:p-8 text-white shadow-sm border border-slate-800">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Welcome to Gunupur, Odisha</h2>
+          <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
+            A scenic sub-divisional town in Rayagada district nestled along the Vansadhara river, renowned for GIET University, peaceful heritage, and thriving community life.
+          </p>
+        </div>
 
         {/* Info Cards */}
         <motion.div
