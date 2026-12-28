@@ -12,17 +12,13 @@ import {
   FileText,
   Droplets,
   Search,
-  Calendar,
   Briefcase,
   Home as HomeIcon,
   Building,
   Phone,
   GraduationCap,
-  TreePine,
-  Trophy,
   Star,
   ShieldAlert,
-  Wind,
   CloudRain,
   Sun,
   CloudSun,
@@ -30,12 +26,8 @@ import {
   MessageCircle,
   Sparkles,
   ArrowRight,
-  Key,
   Compass,
-  Store,
-  Layers,
-  CheckCircle2,
-  Users
+  Store
 } from 'lucide-react';
 import axios from 'axios';
 

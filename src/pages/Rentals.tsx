@@ -5,21 +5,15 @@ import {
   Search,
   MapPin,
   Home,
-  Sparkles,
   ChevronRight,
   Key,
   MessageCircle,
   Phone,
   Filter,
   RotateCcw,
-  CheckCircle2,
   Users,
   Bed,
-  Bath,
-  ArrowUpDown,
-  Tag,
-  ShieldCheck,
-  GraduationCap
+  Bath
 } from 'lucide-react';
 import axios from 'axios';
 
