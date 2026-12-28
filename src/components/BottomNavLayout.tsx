@@ -29,6 +29,7 @@ import {
   Key
 } from 'lucide-react';
 import axios from 'axios';
+import NexTechFooter from './NexTechFooter';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -210,7 +211,7 @@ const BottomNavLayout: React.FC = () => {
 
       {/* Footer - Only on Home */}
       {isHome && (
-        <footer className="bg-white border-t border-slate-100 py-12 px-6">
+        <footer className="bg-white border-t border-slate-100 pt-12 pb-24 md:pb-10 px-6">
           <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 items-start">
             
             {/* Column 1: App Branding & Info */}
@@ -441,6 +442,11 @@ const BottomNavLayout: React.FC = () => {
           <div className="max-w-6xl mx-auto mt-10 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-400 font-bold gap-4">
             <p>© 2026 My Gunupur Initiative. All rights reserved.</p>
             <p>Everything You Need, All In One Place</p>
+          </div>
+
+          {/* Entry Page Attribution Badge */}
+          <div className="max-w-6xl mx-auto mt-4">
+            <NexTechFooter />
           </div>
         </footer>
       )}
